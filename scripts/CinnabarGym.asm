@@ -235,7 +235,7 @@ CinnabarGymBlaineText:
 	jr z, .rematch
 	ld hl, CinnabarGymRematchPostBattleText
 	call PrintText
-	jr .done
+	jp TextScriptEnd
 .no_rematch
 	ld hl, .PostBattleAdviceText
 	call PrintText

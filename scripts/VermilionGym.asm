@@ -137,7 +137,7 @@ VermilionGymLTSurgeText:
 	jr z, .rematch
 	ld hl, VermilionGymRematchPostBattleText
 	call PrintText
-	jr .done
+	jr .text_script_end
 .no_rematch
 	ld hl, .PostBattleAdviceText
 	call PrintText

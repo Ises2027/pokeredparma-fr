@@ -984,7 +984,7 @@ OaksLabOak1Text:
 	CheckEvent EVENT_BEAT_OAK
 	jr nz, .battled_oak
 	CheckEvent EVENT_BEAT_INDIGO_LEAGUE_REMATCHES
-	jr nz, .battle_prof_oak
+	jp nz, .battle_prof_oak
 .battled_oak
 	CheckEvent EVENT_PALLET_AFTER_GETTING_POKEBALLS
 	jr nz, .already_got_poke_balls
@@ -1006,7 +1006,7 @@ OaksLabOak1Text:
 .check_for_poke_balls
 	ld b, POKE_BALL
 	call IsItemInBag
-	jr nz, .come_see_me_sometimes
+	jp nz, .come_see_me_sometimes
 	CheckEvent EVENT_BEAT_ROUTE22_RIVAL_1ST_BATTLE
 	jr nz, .give_poke_balls
 	CheckEvent EVENT_GOT_POKEDEX
@@ -1018,11 +1018,11 @@ OaksLabOak1Text:
 	jr nz, .already_got_pokemon
 	ld hl, .WhichPokemonDoYouWantText
 	call PrintText
-	jr .done
+	jp .done
 .already_got_pokemon
 	ld hl, .YourPokemonCanFightText
 	call PrintText
-	jr .done
+	jp .done
 .check_got_parcel
 	ld b, OAKS_PARCEL
 	call IsItemInBag
@@ -1090,28 +1090,6 @@ OaksLabOak1Text:
 .done
 	jp TextScriptEnd
 
-OaksLabProfOakPostBattleScript:
-	ld a, PAD_SELECT | PAD_START | PAD_CTRL_PAD
-	ld [wJoyIgnore], a
-	CheckEvent EVENT_PROF_OAK_WIN
-	jr nz, .betterlucknexttime
-	SetEvent EVENT_BEAT_OAK
-	ResetEvent EVENT_GOT_STARTER
-	xor a
-	ld [wJoyIgnore], a
-
-	ld a, SCRIPT_OAKSLAB_PLAYER_NOOP
-	ld [wOaksLabCurScript], a
-	ret
-.betterlucknexttime
-	ld hl, .BetterLuckNextTime
-	call PrintText
-	xor a
-	ld [wJoyIgnore], a
-	ld a, SCRIPT_OAKSLAB_PLAYER_NOOP
-	ld [wOaksLabCurScript], a
-	ret
-
 .PreBattleOakText:
 	text_far _OaksLabPreBattleOakText
 	text_end
@@ -1122,14 +1100,6 @@ OaksLabProfOakPostBattleScript:
 
 .OakVictoryText:
 	text_far _OaksLabOakIsVictoriousText
-	text_end
-
-.BetterLuckNextTime:
-	text_far _BetterLuckNextTimeText
-	text_end
-
-OaksLabPartyFullText:
-	text_far _OaksLabPartyFullText
 	text_end
 
 .WhichPokemonDoYouWantText:
@@ -1166,6 +1136,38 @@ OaksLabPartyFullText:
 
 .HowIsYourPokedexComingText:
 	text_far _OaksLabOak1HowIsYourPokedexComingText
+	text_end
+
+
+
+OaksLabProfOakPostBattleScript:
+	ld a, PAD_SELECT | PAD_START | PAD_CTRL_PAD
+	ld [wJoyIgnore], a
+	CheckEvent EVENT_PROF_OAK_WIN
+	jr nz, .betterlucknexttime
+	SetEvent EVENT_BEAT_OAK
+	ResetEvent EVENT_GOT_STARTER
+	xor a
+	ld [wJoyIgnore], a
+
+	ld a, SCRIPT_OAKSLAB_NOOP
+	ld [wOaksLabCurScript], a
+	ret
+.betterlucknexttime
+	ld hl, .BetterLuckNextTime
+	call PrintText
+	xor a
+	ld [wJoyIgnore], a
+	ld a, SCRIPT_OAKSLAB_NOOP
+	ld [wOaksLabCurScript], a
+	ret
+
+.BetterLuckNextTime:
+	text_far _BetterLuckNextTimeText
+	text_end
+
+OaksLabPartyFullText:
+	text_far _OaksLabPartyFullText
 	text_end
 
 OaksLabPokedexText:
