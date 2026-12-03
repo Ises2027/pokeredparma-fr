@@ -135,7 +135,7 @@ VermilionGymLTSurgeText:
 	jr z, .no_rematch
 	CheckEvent EVENT_BEAT_LT_SURGE
 	jr z, .rematch
-	lh hl, VermilionGymRematchPostBattleText
+	ld hl, VermilionGymRematchPostBattleText
 	call PrintText
 	jr .done
 .no_rematch

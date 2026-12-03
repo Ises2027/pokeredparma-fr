@@ -128,7 +128,7 @@ SaffronGymSabrinaText:
 	jr z, .no_rematch
 	CheckEvent EVENT_BEAT_SABRINA
 	jr z, .rematch
-	lh hl, SaffronGymRematchPostBattleText
+	ld hl, SaffronGymRematchPostBattleText
 	call PrintText
 	jr .done
 .no_rematch

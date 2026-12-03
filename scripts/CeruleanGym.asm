@@ -113,7 +113,7 @@ CeruleanGymMistyText:
 	jr z, .no_rematch
 	CheckEvent EVENT_BEAT_MISTY
 	jr z, .rematch
-	lh hl, CeruleanGymRematchPostBattleText
+	ld hl, CeruleanGymRematchPostBattleText
 	call PrintText
 	jr .done
 .no_rematch

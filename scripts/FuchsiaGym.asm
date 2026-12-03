@@ -127,7 +127,7 @@ FuchsiaGymKogaText:
 	jr z, .no_rematch
 	CheckEvent EVENT_BEAT_KOGA
 	jr z, .rematch
-	lh hl, FuchsiaGymRematchPostBattleText
+	ld hl, FuchsiaGymRematchPostBattleText
 	call PrintText
 	jr .done
 .no_rematch

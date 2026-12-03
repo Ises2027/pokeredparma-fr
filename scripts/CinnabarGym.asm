@@ -233,7 +233,7 @@ CinnabarGymBlaineText:
 	jr z, .no_rematch
 	CheckEvent EVENT_BEAT_BLAINE
 	jr z, .rematch
-	lh hl, CinnabarGymRematchPostBattleText
+	ld hl, CinnabarGymRematchPostBattleText
 	call PrintText
 	jr .done
 .no_rematch

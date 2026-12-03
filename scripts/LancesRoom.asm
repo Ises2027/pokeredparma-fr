@@ -146,9 +146,9 @@ LancesRoomTrainerHeaders:
 	def_trainers
 LancesRoomTrainerHeader0:
 	trainer EVENT_BEAT_LANCES_ROOM_TRAINER_0, 0, LancesRoomLanceBeforeBattleText, LancesRoomLanceEndBattleText, LancesRoomLanceAfterBattleText
-	db -1 ; end
 LancesRoomTrainerHeaderRematch:
 	trainer EVENT_BEAT_LANCES_ROOM_TRAINER_0, 0, LanceBeforeRematchText, LanceEndRematchText, LanceAfterRematchText
+	db -1 ; end
 
 LancesRoomLanceText:
 	text_asm

@@ -127,7 +127,7 @@ CeladonGymErikaText:
 	jr z, .no_rematch
 	CheckEvent EVENT_BEAT_ERIKA
 	jr z, .rematch
-	lh hl, CeladonGymRematchPostBattleText
+	ld hl, CeladonGymRematchPostBattleText
 	call PrintText
 	jr .done
 .no_rematch

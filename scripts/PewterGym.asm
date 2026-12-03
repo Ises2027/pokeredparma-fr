@@ -119,7 +119,7 @@ PewterGymBrockText:
 	jr z, .no_rematch
 	CheckEvent EVENT_BEAT_BROCK
 	jr z, .rematch
-	lh hl, PewterGymRematchPostBattleText
+	ld hl, PewterGymRematchPostBattleText
 	call PrintText
 	jr .done
 .no_rematch
