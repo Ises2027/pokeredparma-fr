@@ -138,9 +138,10 @@ AgathasRoomTrainerHeaders:
 	def_trainers
 AgathasRoomTrainerHeader0:
 	trainer EVENT_BEAT_AGATHAS_ROOM_TRAINER_0, 0, AgathaBeforeBattleText, AgathaEndBattleText, AgathaAfterBattleText
+	db -1 ; end
+	def_trainers
 AgathasRoomTrainerHeaderRematch:
 	trainer EVENT_BEAT_AGATHAS_ROOM_TRAINER_0, 0, AgathaBeforeRematchText, AgathaEndRematchText, AgathaAfterRematchText
-	db -1 ; end
 
 AgathasRoomAgathaText:
 	text_asm

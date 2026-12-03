@@ -135,9 +135,10 @@ BrunosRoomTrainerHeaders:
 	def_trainers
 BrunosRoomTrainerHeader0:
 	trainer EVENT_BEAT_BRUNOS_ROOM_TRAINER_0, 0, BrunoBeforeBattleText, BrunoEndBattleText, BrunoAfterBattleText
+	db -1 ; end
+	def_trainers
 BrunosRoomTrainerHeaderRematch:
 	trainer EVENT_BEAT_BRUNOS_ROOM_TRAINER_0, 0, BrunosRoomBrunoBeforeRematchText, BrunosRoomBrunoEndRematchText, BrunosRoomBrunoAfterRematchText
-	db -1 ; end
 
 BrunosRoomBrunoText:
 	text_asm

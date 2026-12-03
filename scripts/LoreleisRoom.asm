@@ -157,9 +157,10 @@ LoreleisRoomTrainerHeaders:
 	def_trainers
 LoreleisRoomTrainerHeader0:
 	trainer EVENT_BEAT_LORELEIS_ROOM_TRAINER_0, 0, LoreleisRoomLoreleiBeforeBattleText, LoreleisRoomLoreleiEndBattleText, LoreleisRoomLoreleiAfterBattleText
+	db -1 ; end
+	def_trainers
 LoreleisRoomTrainerHeaderRematch:
 	trainer EVENT_BEAT_LORELEIS_ROOM_TRAINER_0, 0, LoreleisRoomLoreleiBeforeRematchText, LoreleisRoomLoreleiEndRematchText, LoreleisRoomLoreleiAfterRematchText
-	db -1 ; end
 
 LoreleisRoomLoreleiText:
 	text_asm
