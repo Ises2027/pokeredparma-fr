@@ -57,7 +57,7 @@ _FuchsiaGymRematchDefeatedText::
 	done
 
 _FuchsiaGymRematchPostBattleText::
-	text "Écoute petit."
+	text "Ecoute petit."
 
 	para "Reviens te"
 	line "mesurer à moi"

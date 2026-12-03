@@ -56,7 +56,7 @@ _AgathaBeforeRematchText::
 	cont "furieux!"
 
 	para "Pauvre gosse!"
-	line "À peine Maître,"
+	line "A peine Maître,"
 	cont "il doit ravaler"
 	cont "son ego et"
 	cont "retourner sur"

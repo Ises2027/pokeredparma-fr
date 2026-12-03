@@ -40,7 +40,7 @@ _VermilionGymPreBattleRematchText::
 	para "Je vais te faire"
 	line "une guerre comme"
 	cont "t'en as jamais"
-	cont "vu, gamin!"
+	cont "vue, gamin!"
 	done
 
 _VermilionGymRematchDefeatedText::
@@ -49,7 +49,7 @@ _VermilionGymRematchDefeatedText::
 
 _VermilionGymRematchPostBattleText::
 	text "Bien joué le"
-	line "bleu! À charge"
+	line "bleu! A charge"
 	cont "de revanche, t'as"
 	cont "gagné qu'une"
 	cont "bataille!"

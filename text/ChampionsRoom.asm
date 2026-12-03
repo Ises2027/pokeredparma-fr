@@ -144,7 +144,7 @@ _ChampionsRoomRivalAfterRematchText::
 	para "Y'a pas à dire..."
 
 	para "T'es vraiment un"
-	line "gêneur! À cause"
+	line "gêneur! A cause"
 	cont "de toi, je dois"
 	cont "encore perdre"
 	cont "alors que pas"
