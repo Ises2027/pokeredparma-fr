@@ -3,9 +3,21 @@ LancesRoom_Script:
 	call EnableAutoTextBoxDrawing
 	ld hl, LancesRoomTrainerHeaders
 	ld de, LancesRoom_ScriptPointers
+	call LanceSelectTeam
 	ld a, [wLancesRoomCurScript]
 	call ExecuteCurMapScriptInTable
 	ld [wLancesRoomCurScript], a
+	ret
+
+LanceSelectTeam:
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .team_rematch
+	ld a, 1
+	jr .set_team
+.team_rematch
+	ld a, 2
+.set_team
+	ld [wMapSpriteExtraData + 1], a
 	ret
 
 LanceShowOrHideEntranceBlocks:
@@ -135,10 +147,18 @@ LancesRoomTrainerHeaders:
 LancesRoomTrainerHeader0:
 	trainer EVENT_BEAT_LANCES_ROOM_TRAINER_0, 0, LancesRoomLanceBeforeBattleText, LancesRoomLanceEndBattleText, LancesRoomLanceAfterBattleText
 	db -1 ; end
+LancesRoomTrainerHeaderRematch:
+	trainer EVENT_BEAT_LANCES_ROOM_TRAINER_0, 0, LanceBeforeRematchText, LanceEndRematchText, LanceAfterRematchText
 
 LancesRoomLanceText:
 	text_asm
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .textRematch
 	ld hl, LancesRoomTrainerHeader0
+	jr .talkTo
+.textRematch
+	ld hl, LancesRoomTrainerHeaderRematch
+.talkTo
 	call TalkToTrainer
 	jp TextScriptEnd
 
@@ -152,6 +172,20 @@ LancesRoomLanceEndBattleText:
 
 LancesRoomLanceAfterBattleText:
 	text_far _LancesRoomLanceAfterBattleText
+	text_asm
+	SetEvent EVENT_BEAT_LANCE
+	jp TextScriptEnd
+
+LanceBeforeRematchText:
+	text_far _LanceBeforeRematchText
+	text_end
+
+LanceEndRematchText:
+	text_far _LanceEndRematchText
+	text_end
+
+LanceAfterRematchText:
+	text_far _LanceAfterRematchText
 	text_asm
 	SetEvent EVENT_BEAT_LANCE
 	jp TextScriptEnd

@@ -5,7 +5,8 @@
 	const EVENT_FOLLOWED_OAK_INTO_LAB
 	const_skip 2
 	const EVENT_HALL_OF_FAME_DEX_RATING
-	const_skip 2
+	const EVENT_BEAT_OAK
+	const EVENT_PROF_OAK_WIN
 	const EVENT_PALLET_AFTER_GETTING_POKEBALLS
 	const_skip 17
 	const EVENT_GOT_TOWN_MAP
@@ -117,7 +118,8 @@
 ; Celadon City events
 	const_next $180
 	const EVENT_GOT_TM41
-	const_skip 11
+	const EVENT_GOT_EEVEE_GIFT
+	const_skip 10
 	const EVENT_GOT_TM13
 	const EVENT_GOT_TM48
 	const EVENT_GOT_TM49
@@ -771,6 +773,12 @@ DEF INDIGO_PLATEAU_EVENTS_END EQU const_value - 1
 	const EVENT_SEAFOAM4_BOULDER2_DOWN_HOLE
 	const_skip 8
 	const EVENT_BEAT_ARTICUNO
+
+; Post Game events
+	const_next $9E0
+	const EVENT_PLAYER_IS_CHAMPION
+	const EVENT_INDIGO_LEAGUE_REMATCHES
+	const EVENT_BEAT_INDIGO_LEAGUE_REMATCHES
 
 ; End of events
 	const_next $A00

@@ -14,6 +14,18 @@ _FightingDojoKarateMasterText::
 	para "Ayaaaaa!"
 	done
 
+_FightingDojoKarateMasterRematchText::
+	text "Je m'entraine"
+	line "sans arrêt"
+	cont "depuis ma"
+	cont "défaite!"
+
+	para "Alors CHAMPION?"
+
+	para "Prêt à prendre"
+	line "ta raclée?"
+	done
+
 _FightingDojoKarateMasterDefeatedText::
 	text "STOP!"
 	line "Tu m'as battu!"

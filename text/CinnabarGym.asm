@@ -39,6 +39,38 @@ _CinnabarGymBlainePostBattleAdviceText::
 	cont "pas bon ménage!"
 	done
 
+_CinnabarGymPreBattleRematchText::
+	text "Whoa! Regardez"
+	line "qui voilà!"
+
+	para "C'est le taulier"
+	line "qui revient"
+	cont "allumer le feu!"
+
+	para "Yeaaaaah! Allez"
+	line "amène-toi!"
+	done
+
+_CinnabarGymRematchDefeatedText::
+	text "Vouch! Je me suis"
+	line "fait cramer sec!"
+	done 
+
+_CinnabarGymRematchPostBattleText::
+	text "Y'a pas à dire,"
+	line "tu as été une"
+	cont "étincelle pour"
+	cont "ceux que tu as"
+	cont "rencontré!"
+
+	para "Continue ton"
+	line "voyage, mon gars!"
+	cont "Et reviens une"
+	cont "autre fois si tu"
+	cont "veux raviver ta"
+	cont "flamme!"
+	done
+
 _CinnabarGymBlaineVolcanoBadgeInfoText::
 	text "Haha!"
 

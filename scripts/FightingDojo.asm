@@ -1,4 +1,15 @@
 FightingDojo_Script:
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, .done
+	CheckEvent EVENT_DEFEATED_FIGHTING_DOJO
+	jr nz, .done
+	ld a, TOGGLE_FIGHTING_DOJO_GIFT_1
+	ld [wToggleableObjectIndex], a
+	predef ShowObject
+	ld a, TOGGLE_FIGHTING_DOJO_GIFT_2
+	ld [wToggleableObjectIndex], a
+	predef ShowObject
+.done
 	call EnableAutoTextBoxDrawing
 	ld hl, FightingDojoTrainerHeaders
 	ld de, FightingDojo_ScriptPointers
@@ -109,6 +120,8 @@ FightingDojoKarateMasterText:
 	jp nz, .defeated_dojo
 	CheckEventReuseA EVENT_BEAT_KARATE_MASTER
 	jp nz, .defeated_master
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jp nz, .rematch_karate_master
 	ld hl, .Text
 	call PrintText
 	ld hl, wStatusFlags3
@@ -120,6 +133,25 @@ FightingDojoKarateMasterText:
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
 	call EngageMapTrainer
+	call InitBattleEnemyParameters
+	ld a, SCRIPT_FIGHTINGDOJO_KARATE_MASTER_POST_BATTLE
+	ld [wFightingDojoCurScript], a
+	ld [wCurMapScript], a
+	jr .end
+.rematch_karate_master
+	ld hl, .RematchText
+	call PrintText
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, .DefeatedText
+	ld de, .DefeatedText
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	ld a, 10
+	ld [wEngagedTrainerSet], a
 	call InitBattleEnemyParameters
 	ld a, SCRIPT_FIGHTINGDOJO_KARATE_MASTER_POST_BATTLE
 	ld [wFightingDojoCurScript], a
@@ -137,6 +169,10 @@ FightingDojoKarateMasterText:
 
 .Text:
 	text_far _FightingDojoKarateMasterText
+	text_end
+
+.RematchText:
+	text_far _FightingDojoKarateMasterRematchText
 	text_end
 
 .DefeatedText:

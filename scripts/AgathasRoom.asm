@@ -3,9 +3,21 @@ AgathasRoom_Script:
 	call EnableAutoTextBoxDrawing
 	ld hl, AgathasRoomTrainerHeaders
 	ld de, AgathasRoom_ScriptPointers
+	call AgathaSelectTeam
 	ld a, [wAgathasRoomCurScript]
 	call ExecuteCurMapScriptInTable
 	ld [wAgathasRoomCurScript], a
+	ret
+
+AgathaSelectTeam:
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .team_rematch
+	ld a, 1
+	jr .set_team
+.team_rematch
+	ld a, 2
+.set_team
+	ld [wMapSpriteExtraData + 1], a
 	ret
 
 AgathaShowOrHideExitBlock:
@@ -127,10 +139,18 @@ AgathasRoomTrainerHeaders:
 AgathasRoomTrainerHeader0:
 	trainer EVENT_BEAT_AGATHAS_ROOM_TRAINER_0, 0, AgathaBeforeBattleText, AgathaEndBattleText, AgathaAfterBattleText
 	db -1 ; end
+AgathasRoomTrainerHeaderRematch:
+	trainer EVENT_BEAT_AGATHAS_ROOM_TRAINER_0, 0, AgathaBeforeRematchText, AgathaEndRematchText, AgathaAfterRematchText
 
 AgathasRoomAgathaText:
 	text_asm
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .textRematch
 	ld hl, AgathasRoomTrainerHeader0
+	jr .talkTo
+.textRematch
+	ld hl, AgathasRoomTrainerHeaderRematch
+.talkTo
 	call TalkToTrainer
 	jp TextScriptEnd
 
@@ -144,6 +164,18 @@ AgathaEndBattleText:
 
 AgathaAfterBattleText:
 	text_far _AgathaAfterBattleText
+	text_end
+
+AgathaBeforeRematchText:
+	text_far _AgathaBeforeRematchText
+	text_end
+
+AgathaEndRematchText:
+	text_far _AgathaEndRematchText
+	text_end
+
+AgathaAfterRematchText:
+	text_far _AgathaAfterRematchText
 	text_end
 
 AgathasRoomAgathaDontRunAwayText:

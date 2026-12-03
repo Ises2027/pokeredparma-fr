@@ -32,6 +32,38 @@ _BrunoAfterBattleText::
 	cont "t'attend!"
 	done
 
+_BrunosRoomBrunoBeforeRematchText::
+	text "Tu n'as pas idée"
+	line "comment tu l'as"
+	cont "troublé, notre"
+	cont "CHAMPION!"
+
+	para "Se ramasser lors"
+	line "de la première"
+	cont "défense de titre,"
+	cont "c'est..."
+
+	para "Hahaha! Il nous"
+	line "a fait bosser"
+	cont "comme des fous!"
+
+	para "Je me sens"
+	line "encore plus"
+	cont "fort !"
+
+	para "Bats-toi!"
+	done
+
+_BrunosRoomBrunoEndRematchText::
+	text "Il va falloir"
+	line "bosser plus..."
+	prompt
+
+_BrunosRoomBrunoAfterRematchText::
+	text "Tu connais le"
+	line "chemin, je crois."
+	done
+
 _BrunosRoomBrunoDontRunAwayText::
 	text "Une voix:"
 	line "Ne fuis pas!"

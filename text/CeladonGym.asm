@@ -67,6 +67,44 @@ _CeladonGymRainbowBadgeInfoText::
 	line "ceci."
 	done
 
+_CeladonGymPreBattleRematchText::
+	text "Bonjour à toi"
+	line "<PLAYER>. Tu"
+	cont "honores mon"
+	cont "arène de ta"
+	cont "présence."
+
+	para "Je suis heureuse"
+	line "que tu sois ici"
+	cont "car désormais..."
+
+	para "Tu ne pourras"
+	line "pas partir sans"
+	cont "te battre à"
+	cont "nouveau contre"
+	cont "moi! En garde!"
+	done
+
+_CeladonGymRematchDefeatedText::
+	text "Décidement, même"
+	line "à mon meilleur"
+	cont "potentiel, tu"
+	cont "restes totalement"
+	cont "impassable."
+	done
+
+_CeladonGymRematchPostBattleText::
+	text "Tu ne cesses de" 
+	line "progresser, c'est"
+	cont "impressionnant!"
+
+	para "Reviens de temps"
+	line "à autre, sache"
+	cont "que t'affronter"
+	cont "est toujours un"
+	cont "plaisir pour moi."
+	done 
+
 _CeladonGymReceivedTM21Text::
 	text "<PLAYER> reçoit"
 	line "@"

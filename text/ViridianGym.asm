@@ -52,6 +52,57 @@ _ViridianGymGiovanniPostBattleAdviceText::
 	cont "nouveau! Adieu!@"
 	text_end
 
+_ViridianGymPreBattleRematchText::
+	text "J'ai pris le"
+	line "temps de"
+	cont "réfléchir."
+
+	para "Mais encore"
+	line "aujourd'hui, je"
+	cont "ne comprends pas"
+	cont "comment j'ai pu"
+	cont "perdre face à"
+	cont "toi."
+
+	para "<PLAYER>, tu es"
+	line "devenu Maître."
+	cont "Mais ça ne te"
+	cont "suffit pas,"
+	cont "n'est-ce pas?"
+	
+	para "Alors accorde"
+	line "un combat au"
+	cont "CHAMPION le"
+	cont "plus puissant"
+	cont "que cette région"
+	cont "ait connu!"
+	done
+
+_ViridianGymRematchDefeatedText::
+	text "Décidément..."
+	done
+
+_ViridianGymRematchPostBattleText::
+	text "La flamme dans"
+	line "tes yeux me"
+	cont "rappelle ce que"
+	cont "j'étais dans ma"
+	cont "jeunesse."
+
+	para "Tu m'intrigues"
+	line "gamin."
+
+	para "Constater tes"
+	line "progrès va être"
+	cont "amusant!"
+
+	para "Je reviendrai"
+	line "de temps en"
+	cont "temps."
+	cont "D'ici-là..."
+	cont "Adieu!"
+	done 
+
 _ViridianGymGiovanniEarthBadgeInfoText::
 	text "Grâce au BADGE"
 	line "TERRE tous les"

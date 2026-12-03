@@ -72,6 +72,38 @@ _CeruleanGymMistyReceivedCascadeBadgeText::
 	cont "m'avoir battue!@"
 	text_end
 
+_CeruleanGymPreBattleRematchText::
+	text "Salut toi!"
+
+	para "J'aurais pas cru"
+	line "combattre un"
+	cont "futur champion il"
+	cont "y a si peu de"
+	cont "temps!"
+
+	para "Allez, fais pas"
+	line "ton timide et"
+	cont "montre ce que"
+	cont "tu vaux!"
+	done
+
+_CeruleanGymRematchDefeatedText::
+	text "Whouha! Alors là"
+	line "c'est stupéfiant!"
+	done
+
+_CeruleanGymRematchPostBattleText::
+	text "Il y a pas à"
+	line "dire, tu sais te"
+	cont "servir de tes"
+	cont "atouts!"
+	
+	para "Reviens une"
+	line "autre fois, tu"
+	cont "es toujours le"
+	cont "bienvenu ici."
+	done
+
 _CeruleanGymBattleText1::
 	text "Je suis très"
 	line "balèze!"

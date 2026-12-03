@@ -9,7 +9,7 @@ VictoryRoad1FWildMons:
 	db 41, GRAVELER
 	db 41, GOLBAT
 	db 42, MACHOKE
-	db 5, BULBASAUR
+	db 43, MAROWAK
 	end_grass_wildmons
 
 	def_water_wildmons 0 ; encounter rate

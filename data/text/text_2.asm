@@ -953,6 +953,12 @@ _Rival1WinText::
 	cont "ou bien?"
 	prompt
 
+_ProfOakWinText::
+	text "Je n'ai pas tant"
+	line "perdu de ça au"
+	cont "final!"
+	prompt
+
 _PlayerBlackedOutText2::
 	text "<PLAYER> n'a plus"
 	line "de #MON!"

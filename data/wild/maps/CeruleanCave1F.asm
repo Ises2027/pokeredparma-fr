@@ -9,7 +9,7 @@ CeruleanCave1FWildMons:
 	db 52, PARASECT
 	db 49, KADABRA
 	db 53, RAICHU
-	db 30, HITMONCHAN
+	db 53, DITTO
 	end_grass_wildmons
 
 	def_water_wildmons 0 ; encounter rate

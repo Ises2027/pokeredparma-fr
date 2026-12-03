@@ -44,6 +44,47 @@ _SaffronGymSabrinaPostBattleAdviceText::
 	cont "dons!"
 	done
 
+_SaffronGymPreBattleRematchText::
+	text "Je sais que tu es"
+	line "devenu le Maître"
+	cont "de la Ligue."
+	cont "Et je sais aussi"
+	cont "pourquoi tu es"
+	cont "revenu ici, mais"
+	cont "je sais que tu"
+	cont "le sais."
+
+	para "Euh..."
+
+	para "Bref, tu veux te"
+	line "battre, c'est ça?"
+	done
+
+_SaffronGymRematchDefeatedText::
+	text "Je ne suis plus"
+	line "étonnée à"
+	cont "présent."
+
+	para "Seulement un peu"
+	line "triste."
+	done
+
+_SaffronGymRematchPostBattleText::
+	text "Ta quête est"
+	line "louable, et le"
+	cont "monde t'aidera"
+	cont "quoi qu'il en"
+	cont "soit."
+
+	para "Mais..."
+
+	para "Reviens me voir"
+	line "de temps en temps"
+	cont "avant de partir"
+	cont "dans les"
+	cont "montagnes."
+	done
+
 _SaffronGymSabrinaMarshBadgeInfoText::
 	text "Avec le BADGE"
 	line "MARAIS, les"

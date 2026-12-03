@@ -24,3 +24,33 @@ _VermilionGymLTSurgePreBattleText::
 	cont "Compte tes dents!"
 	cont "Tu vas morfler!"
 	done
+
+_VermilionGymPreBattleRematchText::
+	text "Alors p'tit gars,"
+	line "comme ça on joue"
+	cont "chez les grands"
+	cont "maintenant?"
+
+	text "Nickel! Je vais"
+	line "pouvoir me"
+	cont "dérouiller en"
+	cont "balançant toute"
+	cont "ma puissance!"
+
+	para "Je vais te faire"
+	line "une guerre comme"
+	cont "t'en as jamais"
+	cont "vu, gamin!"
+	done
+
+_VermilionGymRematchDefeatedText::
+	text "Whaaaaatt???"
+	done
+
+_VermilionGymRematchPostBattleText::
+	text "Bien joué le"
+	line "bleu! À charge"
+	cont "de revanche, t'as"
+	cont "gagné qu'une"
+	cont "bataille!"
+	done

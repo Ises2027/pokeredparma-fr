@@ -35,6 +35,42 @@ _LoreleisRoomLoreleiAfterBattleText::
 	cont "zurprizes!"
 	done
 
+_LoreleisRoomLoreleiBeforeRematchText::
+	text "Ach! Ach! Ach!"
+	line "Z'est amusant!"
+	cont "Le ZHAMPION est"
+	cont "zi furieux de"
+	cont "z'être fait"
+	cont "battre comme ça"
+	cont "qu'il a dézidé"
+	cont "de relever le"
+	cont "niveau!"
+
+	para "Zauras-tu nous"
+	line "battre cette"
+	cont "fois?"
+	done
+
+_LoreleisRoomLoreleiEndRematchText::
+	text "ZUT!"
+	prompt
+
+_LoreleisRoomLoreleiAfterRematchText::
+	text "Tu es vraiment"
+	line "au dezzus du"
+	cont "rezte!"
+
+	para "Je vais finir"
+	line "par ne plus"
+	cont "zuivre la"
+	cont "cadenze..."
+
+	para "Quoi? Oui, tu"
+	line "peux aller dans"
+	cont "la prochaine"
+	cont "zalle!"
+	done
+
 _LoreleisRoomLoreleiDontRunAwayText::
 	text "Une voix:"
 	line "Ne fuis pas!"

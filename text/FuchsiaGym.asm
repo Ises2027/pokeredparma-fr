@@ -27,3 +27,47 @@ _FuchsiaGymKogaReceivedSoulBadgeText::
 	line "car voici..."
 	cont "le BADGE AME!"
 	prompt
+
+_FuchsiaGymPreBattleRematchText::
+	text "Et ben ça alors!"
+	line "Le nain a bien"
+	cont "grandi! Quelle"
+	cont "ironie..."
+
+	para "Mais je reste le"
+	line "grand KOGA!"
+	cont "Grand, beau,"
+	cont "fort, puissant,"
+	cont "humble, ninja,"
+	cont "et futur Maître!"
+
+	para "Tu me serviras"
+	line "d'entraînement!"
+	cont "Puissions-nous"
+	cont "tirer quelque"
+	cont "leçon de ce"
+	cont "combat."
+	done
+
+_FuchsiaGymRematchDefeatedText::
+	text "Gwahahaha!"
+	line "Je crois que j'ai"
+	cont "bien compris"
+	cont "la leçon!"
+	done
+
+_FuchsiaGymRematchPostBattleText::
+	text "Écoute petit."
+
+	para "Reviens te"
+	line "mesurer à moi"
+	cont "de temps en"
+	cont "temps."
+
+	para "C'est en se"
+	line "confrontant à"
+	cont "plus fort que"
+	cont "soi que l'on"
+	cont "apprend et"
+	cont "progresse."
+	done

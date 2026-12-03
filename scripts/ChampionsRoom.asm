@@ -63,6 +63,10 @@ ChampionsRoomRivalReadyToBattleScript:
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]
 	ld hl, RivalDefeatedText
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr z, .notARematch
+	ld hl, RivalDefeatedAgainText
+.notARematch
 	ld de, RivalVictoryText
 	call SaveEndBattleTextPointers
 	ld a, OPP_RIVAL3
@@ -72,15 +76,30 @@ ChampionsRoomRivalReadyToBattleScript:
 	ld a, [wRivalStarter]
 	cp STARTER2
 	jr nz, .NotStarter2
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .BlastoiseRematch
 	ld a, $1
+	jr .saveTrainerId
+.BlastoiseRematch
+	ld a, $4
 	jr .saveTrainerId
 .NotStarter2
 	cp STARTER3
 	jr nz, .NotStarter3
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .VenusaurRematch
 	ld a, $2
 	jr .saveTrainerId
+.VenusaurRematch
+	ld a, $5
+	jr .saveTrainerId
 .NotStarter3
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .CharizardRematch
 	ld a, $3
+	jr .saveTrainerId
+.CharizardRematch
+	ld a, $6
 .saveTrainerId
 	ld [wTrainerNo], a
 
@@ -111,6 +130,10 @@ ChampionsRoomRivalDefeatedScript:
 ChampionsRoomOakArrivesScript:
 	farcall Music_Cities1AlternateTempo
 	ld a, TEXT_CHAMPIONSROOM_OAK
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr z, .no_rematch
+	ld a, TEXT_CHAMPIONSROOM_OAK_AGAIN
+.no_rematch
 	ldh [hTextID], a
 	call ChampionsRoom_DisplayTextID_AllowABSelectStart
 	ld a, CHAMPIONSROOM_OAK
@@ -152,6 +175,10 @@ ChampionsRoomOakCongratulatesPlayerScript:
 	ldh [hSpriteFacingDirection], a
 	call SetSpriteFacingDirectionAndDelay
 	ld a, TEXT_CHAMPIONSROOM_OAK_CONGRATULATES_PLAYER
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr z, .no_rematch
+	ld a, TEXT_CHAMPIONSROOM_OAK_CONGRATULATES_PLAYER_AGAIN
+.no_rematch
 	ldh [hTextID], a
 	call ChampionsRoom_DisplayTextID_AllowABSelectStart
 	ld a, SCRIPT_CHAMPIONSROOM_OAK_DISAPPOINTED_WITH_RIVAL
@@ -165,6 +192,10 @@ ChampionsRoomOakDisappointedWithRivalScript:
 	ldh [hSpriteFacingDirection], a
 	call SetSpriteFacingDirectionAndDelay
 	ld a, TEXT_CHAMPIONSROOM_OAK_DISAPPOINTED_WITH_RIVAL
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr z, .no_rematch
+	ld a, TEXT_CHAMPIONSROOM_OAK_DISAPPOINTED_AGAIN_WITH_RIVAL
+.no_rematch
 	ldh [hTextID], a
 	call ChampionsRoom_DisplayTextID_AllowABSelectStart
 	ld a, SCRIPT_CHAMPIONSROOM_OAK_COME_WITH_ME
@@ -178,6 +209,10 @@ ChampionsRoomOakComeWithMeScript:
 	ldh [hSpriteFacingDirection], a
 	call SetSpriteFacingDirectionAndDelay
 	ld a, TEXT_CHAMPIONSROOM_OAK_COME_WITH_ME
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr z, .no_rematch
+	ld a, TEXT_CHAMPIONSROOM_OAK_COME_WITH_ME_AGAIN
+.no_rematch
 	ldh [hTextID], a
 	call ChampionsRoom_DisplayTextID_AllowABSelectStart
 	ld de, OakExitChampionsRoomMovement
@@ -247,9 +282,23 @@ ChampionsRoom_TextPointers:
 	dw_const ChampionsRoomOakCongratulatesPlayerText,   TEXT_CHAMPIONSROOM_OAK_CONGRATULATES_PLAYER
 	dw_const ChampionsRoomOakDisappointedWithRivalText, TEXT_CHAMPIONSROOM_OAK_DISAPPOINTED_WITH_RIVAL
 	dw_const ChampionsRoomOakComeWithMeText,            TEXT_CHAMPIONSROOM_OAK_COME_WITH_ME
+	dw_const ChampionsRoomOakAgainText,		    TEXT_CHAMPIONSROOM_OAK_AGAIN
+	dw_const ChampionsRoomOakCongratulatesPlayerAgainText, TEXT_CHAMPIONSROOM_OAK_CONGRATULATES_PLAYER_AGAIN
+	dw_const ChampionsRoomOakDisappointedAgainWithRivalText, TEXT_CHAMPIONSROOM_OAK_DISAPPOINTED_AGAIN_WITH_RIVAL
+	dw_const ChampionsRoomOakComeWithMeAgainText,	    TEXT_CHAMPIONSROOM_OAK_COME_WITH_ME_AGAIN
 
 ChampionsRoomRivalText:
 	text_asm
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr z, .no_rematch
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	ld hl, ChampionsRoomRivalAfterRematchText
+	jr nz, .printText
+	ld a, $08
+	call StopMusic
+	ld hl, .IntroRematchText
+	jr .printText
+.no_rematch
 	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
 	ld hl, .IntroText
 	jr z, .printText
@@ -262,8 +311,16 @@ ChampionsRoomRivalText:
 	text_far _ChampionsRoomRivalIntroText
 	text_end
 
+.IntroRematchText:
+	text_far _ChampionsRoomRivalIntroRematchText
+	text_end
+
 RivalDefeatedText:
 	text_far _RivalDefeatedText
+	text_end
+	
+RivalDefeatedAgainText:
+	text_far _RivalDefeatedAgainText
 	text_end
 
 RivalVictoryText:
@@ -274,9 +331,18 @@ ChampionsRoomRivalAfterBattleText:
 	text_far _ChampionsRoomRivalAfterBattleText
 	text_end
 
+ChampionsRoomRivalAfterRematchText:
+	text_far _ChampionsRoomRivalAfterRematchText
+	text_end
+
 ChampionsRoomOakText:
 	text_far _ChampionsRoomOakText
 	text_end
+
+ChampionsRoomOakAgainText:
+	text_far _ChampionsRoomOakAgainText
+	text_end
+
 
 ChampionsRoomOakCongratulatesPlayerText:
 	text_asm
@@ -291,10 +357,23 @@ ChampionsRoomOakCongratulatesPlayerText:
 	text_far _ChampionsRoomOakCongratulatesPlayerText
 	text_end
 
+ChampionsRoomOakCongratulatesPlayerAgainText:
+	text_far _ChampionsRoomOakCongratulatesPlayerAgainText
+	text_end
+
 ChampionsRoomOakDisappointedWithRivalText:
 	text_far _ChampionsRoomOakDisappointedWithRivalText
+	text_end
+
+ChampionsRoomOakDisappointedAgainWithRivalText:
+	text_far _ChampionsRoomOakDisappointedAgainWithRivalText
 	text_end
 
 ChampionsRoomOakComeWithMeText:
 	text_far _ChampionsRoomOakComeWithMeText
 	text_end
+
+ChampionsRoomOakComeWithMeAgainText:
+	text_far _ChampionsRoomOakComeWithMeAgainText
+	text_end
+

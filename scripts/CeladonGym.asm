@@ -42,6 +42,13 @@ CeladonGymErikaPostBattleScript:
 	jp z, CeladonGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, CeladonGymReceiveTM21	
+	ld a, TEXT_CELADONGYM_REMATCH_POST_BATTLE
+	ldh [hTextID], a
+	call DisplayTextID
+	SetEvent EVENT_BEAT_ERIKA
+	jp CeladonGymResetScripts
 
 CeladonGymReceiveTM21:
 	ld a, TEXT_CELADONGYM_RAINBOWBADGE_INFO
@@ -84,6 +91,7 @@ CeladonGym_TextPointers:
 	dw_const CeladonGymRainbowBadgeInfoText, TEXT_CELADONGYM_RAINBOWBADGE_INFO
 	dw_const CeladonGymReceivedTM21Text,     TEXT_CELADONGYM_RECEIVED_TM21
 	dw_const CeladonGymTM21NoRoomText,       TEXT_CELADONGYM_TM21_NO_ROOM
+	dw_const CeladonGymRematchPostBattleText,TEXT_CELADONGYM_REMATCH_POST_BATTLE
 
 CeladonGymTrainerHeaders:
 	def_trainers 2
@@ -105,6 +113,8 @@ CeladonGymTrainerHeader6:
 
 CeladonGymErikaText:
 	text_asm
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr nz, .afterBeat
 	CheckEvent EVENT_BEAT_ERIKA
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM21
@@ -113,6 +123,14 @@ CeladonGymErikaText:
 	call DisableWaitingAfterTextDisplay
 	jr .done
 .afterBeat
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, .no_rematch
+	CheckEvent EVENT_BEAT_ERIKA
+	jr z, .rematch
+	lh hl, CeladonGymRematchPostBattleText
+	call PrintText
+	jr .done
+.no_rematch
 	ld hl, .PostBattleAdviceText
 	call PrintText
 	jr .done
@@ -131,6 +149,24 @@ CeladonGymErikaText:
 	call InitBattleEnemyParameters
 	ld a, $4
 	ld [wGymLeaderNo], a
+	xor a
+	ldh [hJoyHeld], a
+	jr .endBattle
+.rematch
+	ld hl, .CeladonGymPreBattleRematchText
+	call PrintText
+	call Delay3
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, CeladonGymRematchDefeatedText
+	ld de, CeladonGymRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ld a, OPP_ERIKA
+	ld [wCurOpponent], a
+	ld a, 2
+	ld [wTrainerNo],a
+.endBattle
 	ld a, SCRIPT_CELADONGYM_ERIKA_POST_BATTLE
 	ld [wCeladonGymCurScript], a
 	ld [wCurMapScript], a
@@ -147,6 +183,18 @@ CeladonGymErikaText:
 
 .PostBattleAdviceText:
 	text_far _CeladonGymErikaPostBattleAdviceText
+	text_end
+
+.CeladonGymPreBattleRematchText:
+	text_far _CeladonGymPreBattleRematchText
+	text_end
+
+CeladonGymRematchDefeatedText:
+	text_far _CeladonGymRematchDefeatedText
+	text_end
+
+CeladonGymRematchPostBattleText:
+	text_far _CeladonGymRematchPostBattleText
 	text_end
 
 CeladonGymRainbowBadgeInfoText:

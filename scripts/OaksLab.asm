@@ -30,6 +30,7 @@ OaksLab_ScriptPointers:
 	dw_const OaksLabOakGivesPokedexScript,           SCRIPT_OAKSLAB_OAK_GIVES_POKEDEX
 	dw_const OaksLabRivalLeavesWithPokedexScript,    SCRIPT_OAKSLAB_RIVAL_LEAVES_WITH_POKEDEX
 	dw_const OaksLabNoopScript,                      SCRIPT_OAKSLAB_NOOP
+	dw_const OaksLabProfOakPostBattleScript,	 SCRIPT_OAKSLAB_PROF_OAK_POST_BATTLE
 
 OaksLabDefaultScript:
 	CheckEvent EVENT_OAK_APPEARED_IN_PALLET
@@ -896,7 +897,14 @@ OaksLabMonChoiceMenu:
 	call YesNoChoice ; yes/no menu
 	ld a, [wCurrentMenuItem]
 	and a
-	jr nz, OaksLabMonChoiceEnd
+	jr nz, .OaksLabMonChoiceEnd
+	ld a, [wPartyCount]
+	cp PARTY_LENGTH
+	jr c, .partyNotFull
+	ld hl, OaksLabPartyFullText
+	call PrintText
+	jr .OaksLabMonChoiceEnd
+.partyNotFull
 	ld a, [wCurPartySpecies]
 	ld [wPlayerStarter], a
 	ld [wNamedObjectIndex], a
@@ -930,12 +938,19 @@ OaksLabMonChoiceMenu:
 	ld [wPokedexNum], a
 	call AddPartyMon
 	ld hl, wStatusFlags4
+	CheckEvent EVENT_BEAT_OAK
+	jr nz, .postLeagueStarter
 	set BIT_GOT_STARTER, [hl]
 	ld a, PAD_SELECT | PAD_START | PAD_CTRL_PAD
 	ld [wJoyIgnore], a
 	ld a, SCRIPT_OAKSLAB_CHOSE_STARTER_SCRIPT
 	ld [wOaksLabCurScript], a
-OaksLabMonChoiceEnd:
+	jr .OaksLabMonChoiceEnd
+.postLeagueStarter
+	SetEvent EVENT_GOT_STARTER
+	ld a, SCRIPT_OAKSLAB_NOOP
+	ld [wOaksLabCurScript], a
+.OaksLabMonChoiceEnd
 	jp TextScriptEnd
 
 OaksLabMonEnergeticText:
@@ -964,6 +979,13 @@ OaksLabLastMonText:
 
 OaksLabOak1Text:
 	text_asm
+	CheckEvent EVENT_PROF_OAK_WIN
+	jr nz, .battled_oak
+	CheckEvent EVENT_BEAT_OAK
+	jr nz, .battled_oak
+	CheckEvent EVENT_BEAT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .battle_prof_oak
+.battled_oak
 	CheckEvent EVENT_PALLET_AFTER_GETTING_POKEBALLS
 	jr nz, .already_got_poke_balls
 	ld hl, wPokedexOwned
@@ -1027,11 +1049,88 @@ OaksLabOak1Text:
 	ld hl, .GivePokeballsText
 	call PrintText
 	jr .done
+.battle_prof_oak
+	ld hl, .PreBattleOakText
+	call PrintText
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, .OakDefeatText
+	ld de, .OakVictoryText
+	call SaveEndBattleTextPointers
+	ld a, OPP_PROF_OAK
+	ld [wCurOpponent], a
+	xor a
+	ld [wGymLeaderNo], a
+
+;select which team to use during the encounter 
+	ld a, [wRivalStarter]
+	cp STARTER2
+	jr nz, .NotStarter2
+	ld a, $1
+	jr .saveTrainerId
+.NotStarter2
+	cp STARTER3
+	jr nz, .NotStarter3
+	ld a, $2
+	jr .saveTrainerId
+.NotStarter3
+	ld a, $3
+.saveTrainerId
+	ld [wTrainerNo], a
+
+	xor a
+	ldh [hJoyHeld], a
+	ld a, SCRIPT_OAKSLAB_PROF_OAK_POST_BATTLE
+	ld [wOaksLabCurScript], a
+	ret
 .come_see_me_sometimes
 	ld hl, .ComeSeeMeSometimesText
 	call PrintText
 .done
 	jp TextScriptEnd
+
+OaksLabProfOakPostBattleScript:
+	ld a, PAD_SELECT | PAD_START | PAD_CTRL_PAD
+	ld [wJoyIgnore], a
+	CheckEvent EVENT_PROF_OAK_WIN
+	jr nz, .betterlucknexttime
+	SetEvent EVENT_BEAT_OAK
+	ResetEvent EVENT_GOT_STARTER
+	xor a
+	ld [wJoyIgnore], a
+
+	ld a, SCRIPT_OAKSLAB_PLAYER_NOOP
+	ld [wOaksLabCurScript], a
+	ret
+.betterlucknexttime
+	ld hl, .BetterLuckNextTime
+	call PrintText
+	xor a
+	ld [wJoyIgnore], a
+	ld a, SCRIPT_OAKSLAB_PLAYER_NOOP
+	ld [wOaksLabCurScript], a
+	ret
+
+.PreBattleOakText:
+	text_far _OaksLabPreBattleOakText
+	text_end
+	
+.OakDefeatText:
+	text_far _OaksLabOakIsDefeatedText
+	text_end
+
+.OakVictoryText:
+	text_far _OaksLabOakIsVictoriousText
+	text_end
+
+.BetterLuckNextTime:
+	text_far _BetterLuckNextTimeText
+	text_end
+
+OaksLabPartyFullText:
+	text_far _OaksLabPartyFullText
+	text_end
 
 .WhichPokemonDoYouWantText:
 	text_far _OaksLabOak1WhichPokemonDoYouWantText

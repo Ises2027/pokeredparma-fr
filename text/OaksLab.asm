@@ -386,3 +386,72 @@ _OaksLabScientistText::
 	cont "...ta daaa!..."
 	cont "ASSISTANT!"
 	done
+
+_OaksLabPreBattleOakText::
+	text "Tu as fait du"
+	line "chemin depuis tes"
+	cont "débuts, <PLAYER>!"
+
+	para "Tu as parcouru"
+	line "le monde, capturé"
+	cont "tant de #MON!"
+
+	para "Tu es devenu"
+	line "Maître #MON et"
+	cont "malgré cela, tu"
+	cont "t'entêtes à"
+	cont "vouloir compléter"
+	cont "le #DEX."
+
+	para "Tu n'imagines pas"
+	line "ce que ça peut"
+	cont "représenter pour"
+	cont "moi."
+
+	para "Du coup!"
+
+	para "J'ai remis les"
+	line "gants!"
+
+	para "Tu as vu les"
+	line "#BALL sur la"
+	cont "table?"
+
+	para "Il y en a une"
+	line "pour toi!"
+
+	para "Enfin..."
+	
+	para "Si tu le"
+	line "mérites!"
+	done
+
+_OaksLabOakIsDefeatedText::
+	text "Je ne m'attendais"
+	line "pas à moins de ta"
+	cont "part, <PLAYER>!"
+
+	para "Va choisir ton"
+	line "nouveau #MON!"
+	done
+	
+_OaksLabOakIsVictoriousText::
+	text "Je n'ai pas tant"
+	line "perdu de ça au"
+	cont "final!"
+	done
+
+_BetterLuckNextTimeText::
+	text "Fiouuu... Cette"
+	line "victoire m'a"
+	cont "épuisé."
+
+	para "Viens prendre ta"
+	line "revanche une"
+	cont "prochaine fois!"
+	done
+
+_OaksLabPartyFullText::
+	text "Ton équipe est"
+	line "pleine!"
+	done

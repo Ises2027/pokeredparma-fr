@@ -1,4 +1,10 @@
 CeladonMansionRoofHouse_Script:
+	CheckEvent EVENT_GOT_EEVEE_GIFT
+	jr nz, .done
+	ld a, TOGGLE_CELADON_MANSION_EEVEE_GIFT
+	ld [wToggleableObjectIndex], a
+	predef ShowObject
+.done
 	jp EnableAutoTextBoxDrawing
 
 CeladonMansionRoofHouse_TextPointers:
@@ -18,5 +24,6 @@ CeladonMansionRoofHouseEeveePokeballText:
 	ld a, TOGGLE_CELADON_MANSION_EEVEE_GIFT
 	ld [wToggleableObjectIndex], a
 	predef HideObject
+	SetEvent EVENT_GOT_EEVEE_GIFT
 .party_full
 	jp TextScriptEnd

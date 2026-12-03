@@ -9,7 +9,7 @@ VictoryRoad2FWildMons:
 	db 41, MACHOKE
 	db 40, GOLBAT
 	db 40, MAROWAK
-	db 5, CHARMANDER
+	db 43, GRAVELER
 	end_grass_wildmons
 
 	def_water_wildmons 0 ; encounter rate

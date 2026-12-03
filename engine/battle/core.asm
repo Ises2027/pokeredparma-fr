@@ -1132,6 +1132,25 @@ ChooseNextMon:
 HandlePlayerBlackOut:
 	ld a, [wLinkState]
 	cp LINK_STATE_BATTLING
+	jr z, .notOakBattle
+	ld a, [wCurOpponent]
+	cp OPP_PROF_OAK
+	jr nz, .notOakBattle
+	hlcoord 0, 0  ; rival 1 battle
+	lb bc, 8, 21
+	call ClearScreenArea
+	call ScrollTrainerPicAfterBattle
+	ld c, 40
+	call DelayFrames
+	ld hl, ProfOakWinText
+	call PrintText
+	SetEvent EVENT_PROF_OAK_WIN
+	ld a, [wCurMap]
+	cp OAKS_LAB
+	ret z            ; starter battle in oak's lab: don't black out
+.notOakBattle
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
 	jr z, .notRival1Battle
 	ld a, [wCurOpponent]
 	cp OPP_RIVAL1
@@ -1163,6 +1182,10 @@ HandlePlayerBlackOut:
 	call ClearScreen
 	scf
 	ret
+
+ProfOakWinText:
+	text_far _ProfOakWinText
+	text_end
 
 Rival1WinText:
 	text_far _Rival1WinText

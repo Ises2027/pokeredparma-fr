@@ -201,6 +201,11 @@ MtMoonB2FSuperNerdText:
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
 	call EngageMapTrainer
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, .not_champion
+	ld a, 13
+	ld [wEngagedTrainerSet], a
+.not_champion
 	call InitBattleEnemyParameters
 	ld a, SCRIPT_MTMOONB2F_DEFEATED_SUPER_NERD
 	ld [wMtMoonB2FCurScript], a

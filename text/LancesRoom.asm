@@ -68,3 +68,54 @@ _LancesRoomLanceAfterBattleText::
 	para "Il est le vrai"
 	line "champion #MON!@"
 	text_end
+
+_LanceBeforeRematchText::
+	text "Tu es revenu."
+
+	para "<RIVAL> est un"
+	line "Maître qui fait"
+	cont "exception."
+
+	para "Le CONSEIL des 4"
+	line "n'a jamais été"
+	cont "aussi puissant"
+	cont "que sous son"
+	cont "règne, bien que"
+	cont "ça me fasse mal"
+	cont "de le dire."
+
+	para "Mais quoi qu'il"
+	line "en soit, cette"
+	cont "puissance, c'est"
+	cont "à toi que nous"
+	cont "la devons."
+
+	para "De fait, il est"
+	line "légitime que tu"
+	cont "soit le premier"
+	cont "à goûter à mon"
+	cont "nouveau pouvoir."
+
+	para "Prépare-toi!"
+	done
+
+_LanceEndRematchText::
+	text "Tu n'as pas"
+	line "usurpé ton titre,"
+	cont "Maître <PLAYER>."
+	prompt
+
+_LanceAfterRematchText::
+	text "Bien."
+	
+	para "Ne perds pas plus"
+	line "de temps avec"
+	cont "moi."
+
+	para "Tout le monde"
+	line "n'attend qu'une"
+	cont "seule chose, et"
+	cont "elle se déroule"
+	cont "dans la pièce"
+	cont "suivante."
+	done

@@ -3,9 +3,21 @@ BrunosRoom_Script:
 	call EnableAutoTextBoxDrawing
 	ld hl, BrunosRoomTrainerHeaders
 	ld de, BrunosRoom_ScriptPointers
+	call BrunoSelectTeam
 	ld a, [wBrunosRoomCurScript]
 	call ExecuteCurMapScriptInTable
 	ld [wBrunosRoomCurScript], a
+	ret
+
+BrunoSelectTeam:
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .team_rematch
+	ld a, 1
+	jr .set_team
+.team_rematch
+	ld a, 2
+.set_team
+	ld [wMapSpriteExtraData + 1], a
 	ret
 
 BrunoShowOrHideExitBlock:
@@ -124,10 +136,18 @@ BrunosRoomTrainerHeaders:
 BrunosRoomTrainerHeader0:
 	trainer EVENT_BEAT_BRUNOS_ROOM_TRAINER_0, 0, BrunoBeforeBattleText, BrunoEndBattleText, BrunoAfterBattleText
 	db -1 ; end
+BrunosRoomTrainerHeaderRematch:
+	trainer EVENT_BEAT_BRUNOS_ROOM_TRAINER_0, 0, BrunosRoomBrunoBeforeRematchText, BrunosRoomBrunoEndRematchText, BrunosRoomBrunoAfterRematchText
 
 BrunosRoomBrunoText:
 	text_asm
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .textRematch
 	ld hl, BrunosRoomTrainerHeader0
+	jr .talkTo
+.textRematch
+	ld hl, BrunosRoomTrainerHeaderRematch
+.talkTo
 	call TalkToTrainer
 	jp TextScriptEnd
 
@@ -141,6 +161,18 @@ BrunoEndBattleText:
 
 BrunoAfterBattleText:
 	text_far _BrunoAfterBattleText
+	text_end
+
+BrunosRoomBrunoBeforeRematchText:
+	text_far _BrunosRoomBrunoBeforeRematchText
+	text_end
+
+BrunosRoomBrunoEndRematchText:
+	text_far _BrunosRoomBrunoEndRematchText
+	text_end
+
+BrunosRoomBrunoAfterRematchText:
+	text_far _BrunosRoomBrunoAfterRematchText
 	text_end
 
 BrunosRoomBrunoDontRunAwayText:

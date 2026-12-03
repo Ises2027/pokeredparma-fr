@@ -42,6 +42,13 @@ CeruleanGymMistyPostBattleScript:
 	jp z, CeruleanGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, CeruleanGymReceiveTM11	
+	ld a, TEXT_CERULEANGYM_REMATCH_POST_BATTLE
+	ldh [hTextID], a
+	call DisplayTextID
+	SetEvent EVENT_BEAT_MISTY
+	jp CeruleanGymResetScripts
 
 CeruleanGymReceiveTM11:
 	ld a, TEXT_CERULEANGYM_MISTY_CASCADE_BADGE_INFO
@@ -80,6 +87,7 @@ CeruleanGym_TextPointers:
 	dw_const CeruleanGymMistyCascadeBadgeInfoText, TEXT_CERULEANGYM_MISTY_CASCADE_BADGE_INFO
 	dw_const CeruleanGymMistyReceivedTM11Text,     TEXT_CERULEANGYM_MISTY_RECEIVED_TM11
 	dw_const CeruleanGymMistyTM11NoRoomText,       TEXT_CERULEANGYM_MISTY_TM11_NO_ROOM
+	dw_const CeruleanGymRematchPostBattleText,     TEXT_CERULEANGYM_REMATCH_POST_BATTLE
 
 CeruleanGymTrainerHeaders:
 	def_trainers 2
@@ -91,6 +99,8 @@ CeruleanGymTrainerHeader1:
 
 CeruleanGymMistyText:
 	text_asm
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr nz, .afterBeat
 	CheckEvent EVENT_BEAT_MISTY
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM11
@@ -99,6 +109,14 @@ CeruleanGymMistyText:
 	call DisableWaitingAfterTextDisplay
 	jr .done
 .afterBeat
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, .no_rematch
+	CheckEvent EVENT_BEAT_MISTY
+	jr z, .rematch
+	lh hl, CeruleanGymRematchPostBattleText
+	call PrintText
+	jr .done
+.no_rematch
 	ld hl, .TM11ExplanationText
 	call PrintText
 	jr .done
@@ -119,6 +137,22 @@ CeruleanGymMistyText:
 	ld [wGymLeaderNo], a
 	xor a
 	ldh [hJoyHeld], a
+	jr .endBattle
+.rematch
+	ld hl, .CeruleanGymPreBattleRematchText
+	call PrintText
+	call Delay3
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, CeruleanGymRematchDefeatedText
+	ld de, CeruleanGymRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ld a, OPP_MISTY
+	ld [wCurOpponent], a
+	ld a, 2
+	ld [wTrainerNo],a
+.endBattle
 	ld a, SCRIPT_CERULEANGYM_MISTY_POST_BATTLE
 	ld [wCeruleanGymCurScript], a
 .done
@@ -130,6 +164,18 @@ CeruleanGymMistyText:
 
 .TM11ExplanationText:
 	text_far _CeruleanGymMistyTM11ExplanationText
+	text_end
+
+.CeruleanGymPreBattleRematchText:
+	text_far _CeruleanGymPreBattleRematchText
+	text_end
+
+CeruleanGymRematchDefeatedText:
+	text_far _CeruleanGymRematchDefeatedText
+	text_end
+
+CeruleanGymRematchPostBattleText:
+	text_far _CeruleanGymRematchPostBattleText
 	text_end
 
 CeruleanGymMistyCascadeBadgeInfoText:

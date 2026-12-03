@@ -142,7 +142,14 @@ CinnabarGymBlainePostBattleScript:
 	jp z, CinnabarGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
-; fallthrough
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, CinnabarGymReceiveTM38	
+	ld a, TEXT_CINNABARGYM_REMATCH_POST_BATTLE
+	ldh [hTextID], a
+	call DisplayTextID
+	SetEvent EVENT_BEAT_BLAINE
+	jp CinnabarGymResetScripts
+
 CinnabarGymReceiveTM38:
 	ld a, TEXT_CINNABARGYM_BLAINE_VOLCANO_BADGE_INFO
 	ldh [hTextID], a
@@ -188,6 +195,7 @@ CinnabarGym_TextPointers:
 	dw_const CinnabarGymBlaineVolcanoBadgeInfoText, TEXT_CINNABARGYM_BLAINE_VOLCANO_BADGE_INFO
 	dw_const CinnabarGymBlaineReceivedTM38Text,     TEXT_CINNABARGYM_BLAINE_RECEIVED_TM38
 	dw_const CinnabarGymBlaineTM38NoRoomText,       TEXT_CINNABARGYM_BLAINE_TM38_NO_ROOM
+	dw_const CinnabarGymRematchPostBattleText,	TEXT_CINNABARGYM_REMATCH_POST_BATTLE
 
 CinnabarGymStartBattleScript:
 	ldh a, [hSpriteIndex]
@@ -211,6 +219,8 @@ CinnabarGymStartBattleScript:
 
 CinnabarGymBlaineText:
 	text_asm
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr nz, .afterBeat
 	CheckEvent EVENT_BEAT_BLAINE
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM38
@@ -219,8 +229,40 @@ CinnabarGymBlaineText:
 	call DisableWaitingAfterTextDisplay
 	jp TextScriptEnd
 .afterBeat
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, .no_rematch
+	CheckEvent EVENT_BEAT_BLAINE
+	jr z, .rematch
+	lh hl, CinnabarGymRematchPostBattleText
+	call PrintText
+	jr .done
+.no_rematch
 	ld hl, .PostBattleAdviceText
 	call PrintText
+	jp TextScriptEnd
+.rematch
+	ld hl, .CinnabarGymPreBattleRematchText
+	call PrintText
+	call Delay3
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, CinnabarGymRematchDefeatedText
+	ld de, CinnabarGymRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	ld a, $7
+	ld [wGymLeaderNo], a
+	call EngageMapTrainer
+	call InitBattleEnemyParameters
+	ld a, 2
+	ld [wTrainerNo], a
+	xor a
+	ldh [hJoyHeld], a
+	ld a, SCRIPT_CINNABARGYM_BLAINE_POST_BATTLE
+	ld [wCinnabarGymCurScript], a
+	ld [wCurMapScript], a
 	jp TextScriptEnd
 .beforeBeat
 	ld hl, .PreBattleText
@@ -230,6 +272,8 @@ CinnabarGymBlaineText:
 	call SaveEndBattleTextPointers
 	ld a, $7
 	ld [wGymLeaderNo], a
+	xor a
+	ldh [hJoyHeld], a
 	jp CinnabarGymStartBattleScript
 
 .PreBattleText:
@@ -245,6 +289,19 @@ CinnabarGymBlaineText:
 .PostBattleAdviceText:
 	text_far _CinnabarGymBlainePostBattleAdviceText
 	text_end
+
+.CinnabarGymPreBattleRematchText:
+	text_far _CinnabarGymPreBattleRematchText
+	text_end
+
+CinnabarGymRematchDefeatedText:
+	text_far _CinnabarGymRematchDefeatedText
+	text_end
+
+CinnabarGymRematchPostBattleText:
+	text_far _CinnabarGymRematchPostBattleText
+	text_end
+
 
 CinnabarGymBlaineVolcanoBadgeInfoText:
 	text_far _CinnabarGymBlaineVolcanoBadgeInfoText

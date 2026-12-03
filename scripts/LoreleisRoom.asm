@@ -3,9 +3,41 @@ LoreleisRoom_Script:
 	call EnableAutoTextBoxDrawing
 	ld hl, LoreleisRoomTrainerHeaders
 	ld de, LoreleisRoom_ScriptPointers
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, .no_league_rematch
+	CheckEvent EVENT_BEAT_BROCK
+	jr z, .no_league_rematch
+	CheckEvent EVENT_BEAT_MISTY
+	jr z, .no_league_rematch
+	CheckEvent EVENT_BEAT_LT_SURGE
+	jr z, .no_league_rematch
+	CheckEvent EVENT_BEAT_ERIKA
+	jr z, .no_league_rematch
+	CheckEvent EVENT_BEAT_KOGA
+	jr z, .no_league_rematch
+	CheckEvent EVENT_BEAT_SABRINA
+	jr z, .no_league_rematch
+	CheckEvent EVENT_BEAT_BLAINE
+	jr z, .no_league_rematch
+	CheckEvent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	jr z, .no_league_rematch
+	SetEvent EVENT_INDIGO_LEAGUE_REMATCHES
+.no_league_rematch
+	call LoreleiSelectTeam
 	ld a, [wLoreleisRoomCurScript]
 	call ExecuteCurMapScriptInTable
 	ld [wLoreleisRoomCurScript], a
+	ret
+
+LoreleiSelectTeam:
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .team_rematch
+	ld a, 1
+	jr .set_team
+.team_rematch
+	ld a, 2
+.set_team
+	ld [wMapSpriteExtraData + 1], a
 	ret
 
 LoreleiShowOrHideExitBlock:
@@ -126,10 +158,18 @@ LoreleisRoomTrainerHeaders:
 LoreleisRoomTrainerHeader0:
 	trainer EVENT_BEAT_LORELEIS_ROOM_TRAINER_0, 0, LoreleisRoomLoreleiBeforeBattleText, LoreleisRoomLoreleiEndBattleText, LoreleisRoomLoreleiAfterBattleText
 	db -1 ; end
+LoreleisRoomTrainerHeaderRematch:
+	trainer EVENT_BEAT_LORELEIS_ROOM_TRAINER_0, 0, LoreleisRoomLoreleiBeforeRematchText, LoreleisRoomLoreleiEndRematchText, LoreleisRoomLoreleiAfterRematchText
 
 LoreleisRoomLoreleiText:
 	text_asm
+	CheckEvent EVENT_INDIGO_LEAGUE_REMATCHES
+	jr nz, .textRematch
 	ld hl, LoreleisRoomTrainerHeader0
+	jr .talkTo
+.textRematch
+	ld hl, LoreleisRoomTrainerHeaderRematch
+.talkTo
 	call TalkToTrainer
 	jp TextScriptEnd
 
@@ -143,6 +183,18 @@ LoreleisRoomLoreleiEndBattleText:
 
 LoreleisRoomLoreleiAfterBattleText:
 	text_far _LoreleisRoomLoreleiAfterBattleText
+	text_end
+
+LoreleisRoomLoreleiBeforeRematchText:
+	text_far _LoreleisRoomLoreleiBeforeRematchText
+	text_end
+
+LoreleisRoomLoreleiEndRematchText:
+	text_far _LoreleisRoomLoreleiEndRematchText
+	text_end
+
+LoreleisRoomLoreleiAfterRematchText:
+	text_far _LoreleisRoomLoreleiAfterRematchText
 	text_end
 
 LoreleisRoomLoreleiDontRunAwayText:

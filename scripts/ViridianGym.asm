@@ -8,6 +8,28 @@ ViridianGym_Script:
 	ld a, [wViridianGymCurScript]
 	call ExecuteCurMapScriptInTable
 	ld [wViridianGymCurScript], a
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, .no_rematch_giovanni
+	CheckEvent EVENT_BEAT_BROCK
+	jr z, .no_rematch_giovanni
+	CheckEvent EVENT_BEAT_MISTY
+	jr z, .no_rematch_giovanni
+	CheckEvent EVENT_BEAT_LT_SURGE
+	jr z, .no_rematch_giovanni
+	CheckEvent EVENT_BEAT_ERIKA
+	jr z, .no_rematch_giovanni
+	CheckEvent EVENT_BEAT_KOGA
+	jr z, .no_rematch_giovanni
+	CheckEvent EVENT_BEAT_SABRINA
+	jr z, .no_rematch_giovanni
+	CheckEvent EVENT_BEAT_BLAINE
+	jr z, .no_rematch_giovanni
+	CheckEvent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	jr nz, .no_rematch_giovanni
+	ld a, TOGGLE_VIRIDIAN_GYM_GIOVANNI
+	ld [wToggleableObjectIndex], a
+	predef ShowObject
+.no_rematch_giovanni
 	ret
 
 .CityName:
@@ -134,7 +156,21 @@ ViridianGymGiovanniPostBattle:
 	jp z, ViridianGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
-; fallthrough
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr z, ViridianGymReceiveTM27	
+	ld a, TEXT_VIRIDIANGYM_REMATCH_POST_BATTLE
+	ldh [hTextID], a
+	call DisplayTextID
+	call GBFadeOutToBlack
+	ld a, TOGGLE_VIRIDIAN_GYM_GIOVANNI
+	ld [wToggleableObjectIndex], a
+	predef HideObject
+	call UpdateSprites
+	call Delay3
+	call GBFadeInFromBlack
+	SetEvent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	jp ViridianGymResetScripts
+
 ViridianGymReceiveTM27:
 	ld a, TEXT_VIRIDIANGYM_GIOVANNI_EARTH_BADGE_INFO
 	ldh [hTextID], a
@@ -183,6 +219,7 @@ ViridianGym_TextPointers:
 	dw_const ViridianGymGiovanniEarthBadgeInfoText, TEXT_VIRIDIANGYM_GIOVANNI_EARTH_BADGE_INFO
 	dw_const ViridianGymGiovanniReceivedTM27Text,   TEXT_VIRIDIANGYM_GIOVANNI_RECEIVED_TM27
 	dw_const ViridianGymGiovanniTM27NoRoomText,     TEXT_VIRIDIANGYM_GIOVANNI_TM27_NO_ROOM
+	dw_const ViridianGymRematchPostBattleText,	TEXT_VIRIDIANGYM_REMATCH_POST_BATTLE
 
 ViridianGymTrainerHeaders:
 	def_trainers 2
@@ -206,6 +243,8 @@ ViridianGymTrainerHeader7:
 
 ViridianGymGiovanniText:
 	text_asm
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr nz, .afterBeat
 	CheckEvent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM27
@@ -214,6 +253,11 @@ ViridianGymGiovanniText:
 	call DisableWaitingAfterTextDisplay
 	jr .text_script_end
 .afterBeat
+	CheckEvent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	jr nz, .end_rematch
+	CheckEvent EVENT_PLAYER_IS_CHAMPION
+	jr nz, .rematch
+.end_rematch
 	ld a, $1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	ld hl, .PostBattleAdviceText
@@ -241,6 +285,24 @@ ViridianGymGiovanniText:
 	call InitBattleEnemyParameters
 	ld a, $8
 	ld [wGymLeaderNo], a
+	xor a
+	ldh [hJoyHeld], a
+	jr .endBattle
+.rematch
+	ld hl, .ViridianGymPreBattleRematchText
+	call PrintText
+	call Delay3
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, ViridianGymRematchDefeatedText
+	ld de, ViridianGymRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ld a, OPP_GIOVANNI
+	ld [wCurOpponent], a
+	ld a, 4
+	ld [wTrainerNo],a
+.endBattle
 	ld a, SCRIPT_VIRIDIANGYM_GIOVANNI_POST_BATTLE
 	ld [wViridianGymCurScript], a
 .text_script_end
@@ -258,6 +320,18 @@ ViridianGymGiovanniText:
 .PostBattleAdviceText:
 	text_far _ViridianGymGiovanniPostBattleAdviceText
 	text_waitbutton
+	text_end
+
+.ViridianGymPreBattleRematchText:
+	text_far _ViridianGymPreBattleRematchText
+	text_end
+
+ViridianGymRematchDefeatedText:
+	text_far _ViridianGymRematchDefeatedText
+	text_end
+
+ViridianGymRematchPostBattleText:
+	text_far _ViridianGymRematchPostBattleText
 	text_end
 
 ViridianGymGiovanniEarthBadgeInfoText:
