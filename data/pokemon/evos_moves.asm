@@ -919,7 +919,7 @@ VenonatEvosMoves:
 ; Learnset
 	db 11, SUPERSONIC
 	db 19, CONFUSION
-	db 24, POISONPOWDER
+	db 22, POISONPOWDER
 	db 27, LEECH_LIFE
 	db 30, STUN_SPORE
 	db 35, PSYBEAM
@@ -1097,7 +1097,6 @@ PikachuEvosMoves:
 	db 11, QUICK_ATTACK
 	db 15, DOUBLE_TEAM
 	db 20, SLAM
-	db 26, SWIFT
 	db 26, THUNDERBOLT
 	db 33, AGILITY
 	db 41, THUNDER
