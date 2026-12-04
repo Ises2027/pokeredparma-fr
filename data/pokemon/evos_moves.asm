@@ -1731,6 +1731,7 @@ AbraEvosMoves:
 	db EVOLVE_LEVEL, 16, KADABRA
 	db 0
 ; Learnset
+	bd 15, KINESIS
 	db 0
 
 AlakazamEvosMoves:
