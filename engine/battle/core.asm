@@ -832,6 +832,12 @@ FaintEnemyPokemon:
 	dec b
 	jr nz, .halveExpDataLoop
 
+; Save halved enemy exp data before GainExperience modifies it.
+	ld hl, wEnemyMonBaseStats
+    	ld de, wExpAllBaseData
+    	ld bc, NUM_STATS + 2
+    	call CopyData
+
 ; give exp (divided evenly) to the mons that actually fought in battle against the enemy mon that has fainted
 ; if exp all is in the bag, this will be only be half of the stat exp and normal exp, due to the above loop
 .giveExpToMonsThatFought
@@ -855,7 +861,14 @@ FaintEnemyPokemon:
 	jr nz, .gainExpFlagsLoop
 	ld a, b
 	ld [wPartyGainExpFlags], a
-	jpfar GainExperience
+
+; Restore halved enemy exp data.
+    	ld hl, wExpAllBaseData
+    	ld de, wEnemyMonBaseStats
+    	ld bc, NUM_STATS + 2
+    	call CopyData
+
+    	jpfar GainExperience
 
 EnemyMonFaintedText:
 	text_far _EnemyMonFaintedText

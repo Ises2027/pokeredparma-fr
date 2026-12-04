@@ -1720,6 +1720,8 @@ wSavedNPCMovementDirections2Index:: db
 
 wPlayerName:: ds NAME_LENGTH
 
+; Temporary storage for EXP.ALL reward data
+wExpAllBaseData:: ds NUM_STATS + 2
 
 SECTION "Party Data", WRAM0
 
